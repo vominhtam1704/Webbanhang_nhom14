@@ -20,6 +20,12 @@ class Cart {
         console.log(`Đã xóa sản phẩm có ID: ${productId} khỏi giỏ hàng.`);
     }
 
+    // Làm trống toàn bộ giỏ hàng
+    emptyCart() {
+        this.items = [];
+        console.log("Đã xóa tất cả sản phẩm khỏi giỏ hàng.");
+    }
+
     // Tính tổng tiền
     getTotal() {
         return this.items.reduce((total, item) => total + (item.product.price * item.quantity), 0);
