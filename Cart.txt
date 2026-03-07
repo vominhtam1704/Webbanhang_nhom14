@@ -8,4 +8,13 @@ class Cart {
         this.items.push(product);
         console.log(`Đã thêm sản phẩm: ${product.name}`);
     }
+    // Tính năng xóa sản phẩm
+    removeItem(productId) {
+        this.items = this.items.filter(item => item.id !== productId);
+        console.log(`Đã xóa sản phẩm có ID: ${productId}`);
+    }
+    // Tính năng tính tổng tiền giỏ hàng
+    getTotalPrice() {
+        return this.items.reduce((total, item) => total + item.price, 0);
+    }
 }
