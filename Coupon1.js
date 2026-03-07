@@ -33,4 +33,3 @@ const finalPrice = coupon.applyCoupon(price);
 
 console.log("Original price:", price);
 console.log("Price after coupon:", finalPrice);
-// update coupon validation
