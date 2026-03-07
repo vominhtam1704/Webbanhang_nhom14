@@ -5,7 +5,7 @@ exports.register = async (req, res) => {
     try {
         const { username, email, password } = req.body;
 
-        // kiểm tra dữ liệu
+        // kiểm tra dữ liệu đầu vào
         if (!username || !email || !password) {
             return res.status(400).json({
                 message: "Vui lòng nhập đầy đủ thông tin"
