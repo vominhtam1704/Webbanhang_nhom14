@@ -48,6 +48,19 @@ class ShoppingCart {
     clearCart() {
         this.items = [];
     }
+
+    // Cập nhật số lượng của một sản phẩm trong giỏ
+    updateQuantity(productId, newQuantity) {
+        if (newQuantity <= 0) {
+            this.removeItem(productId);
+            return;
+        }
+        
+        const item = this.items.find(i => i.productId === productId);
+        if (item) {
+            item.quantity = newQuantity;
+        }
+    }
 }
 
 // Có thể chạy thử chức năng:
