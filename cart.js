@@ -1,5 +1,5 @@
 // cart.js
-// Lần commit 1: Khởi tạo cấu trúc cơ bản cho giỏ hàng (ShoppingCart và CartItem)
+
 
 class CartItem {
     constructor(productId, name, price, quantity = 1) {
@@ -36,6 +36,16 @@ class ShoppingCart {
     // Tính tổng tiền của giỏ hàng
     getTotalPrice() {
         return this.items.reduce((total, item) => total + (item.price * item.quantity), 0);
+    }
+
+    // Xóa sản phẩm khỏi giỏ hàng
+    removeItem(productId) {
+        this.items = this.items.filter(item => item.productId !== productId);
+    }
+
+    // Làm mới (xóa toàn bộ) giỏ hàng
+    clearCart() {
+        this.items = [];
     }
 }
 
