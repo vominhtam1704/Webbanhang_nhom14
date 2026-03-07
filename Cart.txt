@@ -1,0 +1,11 @@
+class Cart {
+    constructor() {
+        this.items = [];
+    }
+
+    // Tính năng thêm sản phẩm vào giỏ hàng
+    addItem(product) {
+        this.items.push(product);
+        console.log(`Đã thêm sản phẩm: ${product.name}`);
+    }
+}
