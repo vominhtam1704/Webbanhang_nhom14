@@ -32,8 +32,11 @@ const formatCurrency = (value) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
 
 const orderTableBody = document.getElementById('orderTableBody');
-if (orderTableBody) {
-  orders.forEach((order) => {
+
+const renderOrders = (ordersToRender) => {
+  if (!orderTableBody) return;
+  orderTableBody.innerHTML = '';
+  ordersToRender.forEach((order) => {
     const row = document.createElement('tr');
     row.innerHTML = `
       <td class="p-4 text-gray-700">${order.id}</td>
@@ -42,6 +45,23 @@ if (orderTableBody) {
       <td class="p-4 text-gray-700 text-right font-semibold">${formatCurrency(order.total)}</td>
     `;
     orderTableBody.appendChild(row);
+  });
+};
+
+// Initial render
+renderOrders(orders);
+
+// Search functionality
+const searchInput = document.getElementById('searchInput');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase().trim();
+    const filteredOrders = orders.filter(
+      (order) =>
+        order.id.toLowerCase().includes(searchTerm) ||
+        order.customer.toLowerCase().includes(searchTerm)
+    );
+    renderOrders(filteredOrders);
   });
 }
 
