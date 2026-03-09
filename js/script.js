@@ -32,16 +32,50 @@ const formatCurrency = (value) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
 
 const orderTableBody = document.getElementById('orderTableBody');
-if (orderTableBody) {
-  orders.forEach((order) => {
+
+const renderOrders = (ordersToRender) => {
+  if (!orderTableBody) return;
+  orderTableBody.innerHTML = '';
+
+  if (ordersToRender.length === 0) {
+    const row = document.createElement('tr');
+    row.innerHTML = `<td colspan="4" class="p-6 text-center text-gray-500 italic">Không tìm thấy kết quả nào phù hợp với tìm kiếm của bạn.</td>`;
+    orderTableBody.appendChild(row);
+    return;
+  }
+
+  ordersToRender.forEach((order) => {
     const row = document.createElement('tr');
     row.innerHTML = `
-      <td class="p-4 text-gray-700">${order.id}</td>
+      <td class="p-4 text-gray-700 font-medium">${order.id}</td>
       <td class="p-4 text-gray-700">${order.customer}</td>
-      <td class="p-4 text-gray-700">${order.status}</td>
+      <td class="p-4 text-gray-700">
+        <span class="px-2 py-1 text-xs rounded-full ${order.status === 'Đã giao' ? 'bg-green-100 text-green-700' : order.status === 'Đang xử lý' ? 'bg-yellow-100 text-yellow-700' : order.status === 'Đang giao' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'}">
+          ${order.status}
+        </span>
+      </td>
       <td class="p-4 text-gray-700 text-right font-semibold">${formatCurrency(order.total)}</td>
     `;
     orderTableBody.appendChild(row);
+  });
+};
+
+// Initial render
+renderOrders(orders);
+
+// Search functionality
+const searchInput = document.getElementById('searchInput');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase().trim();
+    const filteredOrders = orders.filter(
+      (order) =>
+        order.id.toLowerCase().includes(searchTerm) ||
+        order.customer.toLowerCase().includes(searchTerm) ||
+        order.status.toLowerCase().includes(searchTerm) ||
+        order.total.toString().includes(searchTerm)
+    );
+    renderOrders(filteredOrders);
   });
 }
 
