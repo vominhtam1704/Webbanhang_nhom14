@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Shop Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
+        <aside class="sidebar w-64 text-white hidden md:flex flex flex-col">
+            <div class="p-6 text-2xl font-bold border-b border-slate-700 flex items-center justify-between">
+                <span>🛒 MyShop</span>
+                <button id="sidebarClose" class="md:hidden p-2 rounded-lg hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="mt-6 flex-1">
+                <a href="#" class="nav-item active"> <i class="fas fa-home mr-2"></i> Tổng quan</a>
+                <a href="#" class="nav-item"> <i class="fas fa-box mr-2"></i> Sản phẩm</a>
+                <a href="#" class="nav-item"> <i class="fas fa-shopping-cart mr-2"></i> Đơn hàng</a>
+                <a href="#" class="nav-item"> <i class="fas fa-users mr-2"></i> Khách hàng</a>
+                <a href="#" class="nav-item"> <i class="fas fa-chart-line mr-2"></i> Báo cáo</a>
+            </nav>
+            <div class="p-4 border-t border-slate-700 text-sm text-gray-400">Phiên bản 1.0.2</div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto p-4 md:p-8">
+            <header class="flex justify-between items-center mb-8 bg-white p-4 rounded-xl shadow-sm flex-wrap gap-4">
+                <div class="flex items-center space-x-3">
+                    <button id="sidebarToggle" class="md:hidden p-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="text-2xl font-semibold text-gray-800">Bảng điều khiển</h1>
+                </div>
+                
+                <!-- Thanh tìm kiếm -->
+                <div class="flex-1 max-w-xl min-w-[200px] w-full order-last md:order-none">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm theo mã đơn hoặc tên khách hàng..." class="w-full py-2 pl-10 pr-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm transition-all duration-300">
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-medium text-gray-800">Admin User</p>
+                        <p class="text-xs text-gray-500">Quản trị viên</p>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" class="w-10 h-10 rounded-full" alt="Avatar">
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="stat-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                    <p class="text-gray-500 text-sm font-bold uppercase">Doanh thu</p>
+                    <p class="text-2xl font-bold text-gray-800">125.000.000đ</p>
+                    <span class="text-green-500 text-sm"><i class="fas fa-arrow-up"></i> 12% so với tháng trước</span>
+                </div>
+                <div class="stat-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-500">
+                    <p class="text-gray-500 text-sm font-bold uppercase">Đơn hàng</p>
+                    <p class="text-2xl font-bold text-gray-800">456</p>
+                    <span class="text-green-500 text-sm"><i class="fas fa-arrow-up"></i> 5%</span>
+                </div>
+                <div class="stat-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-yellow-500">
+                    <p class="text-gray-500 text-sm font-bold uppercase">Tồn kho thấp</p>
+                    <p class="text-2xl font-bold text-gray-800">12</p>
+                    <span class="text-red-500 text-sm">Cần nhập thêm hàng</span>
+                </div>
+                <div class="stat-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-purple-500">
+                    <p class="text-gray-500 text-sm font-bold uppercase">Khách hàng mới</p>
+                    <p class="text-2xl font-bold text-gray-800">89</p>
+                    <span class="text-blue-500 text-sm">Tháng này</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm mb-8">
+                <h3 class="text-lg font-bold mb-4 text-gray-700">Phân tích doanh thu tuần qua</h3>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="p-6 border-b flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-gray-700">Đơn hàng mới nhất</h3>
+                    <button class="text-blue-600 hover:underline text-sm font-medium">Xem tất cả</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="p-4 text-gray-600 font-semibold uppercase text-xs">Mã đơn</th>
+                                <th class="p-4 text-gray-600 font-semibold uppercase text-xs">Khách hàng</th>
+                                <th class="p-4 text-gray-600 font-semibold uppercase text-xs">Trạng thái</th>
+                                <th class="p-4 text-gray-600 font-semibold uppercase text-xs text-right">Tổng tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
